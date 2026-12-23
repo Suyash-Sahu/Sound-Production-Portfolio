@@ -1,0 +1,442 @@
+.hero {
+  isolation: isolate;
+  position: relative;
+  min-height: 640px;
+  height: 100svh;
+  overflow: clip;
+  background: #020202;
+  color: var(--paper);
+}
+.portrait {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 68%;
+  z-index: -2;
+  mask-image: linear-gradient(black 55%, transparent 98%);
+}
+.portrait img,
+.portrait canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  object-position: 94% center;
+}
+.portrait canvas {
+  opacity: 0;
+}
+.hero:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #030303b0, transparent 24%);
+  z-index: -1;
+}
+.heroCopy {
+  position: absolute;
+  bottom: 19%;
+  left: var(--pad);
+}
+.eyebrow,
+.tagline,
+.heroFoot,
+.featured,
+.scrollCue,
+.reel-link,
+.reel-label > span,
+.reel-image,
+.reel-image span {
+  display: flex;
+  align-items: center;
+}
+.eyebrow,
+.tagline,
+.scrollCue {
+  font:
+    600 11px/1.4 "Inter Variable",
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+.eyebrow {
+  gap: 12px;
+  margin-bottom: 1.8vh;
+}
+.eyebrow .equalizer {
+  transform: scale(0.85);
+  transform-origin: left;
+  gap: 3px;
+}
+.eyebrow .equalizer i {
+  width: 3px;
+}
+h1 {
+  font-size: min(27.8vw, 15svh);
+  margin-left: -0.025em;
+  line-height: 0.968;
+  letter-spacing: -0.037em;
+}
+h1 > .reveal-text,
+h1 .animated-word {
+  display: block;
+  width: fit-content;
+}
+h1 .animated-word:last-child:after {
+  content: "";
+  display: inline-block;
+  background: var(--red);
+  width: 0.157em;
+  height: 0.157em;
+  margin-left: 0.056em;
+}
+.tagline {
+  gap: 13px;
+  margin-top: 2.4vh;
+  font: 500 11px/1.4 var(--mono);
+  letter-spacing: 0.16em;
+}
+.tagline span {
+  width: 40px;
+  height: 1px;
+  background: #f2f0ebb3;
+}
+.heroFoot {
+  position: absolute;
+  bottom: max(env(safe-area-inset-bottom), 4.5%);
+  left: var(--pad);
+  right: var(--pad);
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid #fff3;
+  padding-top: 20px;
+}
+.featured,
+.reel-link {
+  gap: 12px;
+  text-align: left;
+}
+.featured small,
+.reel-label small {
+  color: #b6b5b4;
+  letter-spacing: 0.085em;
+  font-size: 10px;
+}
+.track-info a,
+.reel-label > span {
+  font-size: 15px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  font-weight: 570;
+  margin-top: 4px;
+}
+.track-info a {
+  display: block;
+}
+.featured .transport {
+  width: 47px;
+  transition:
+    background-color 0.25s,
+    transform 0.3s,
+    color 0.25s;
+}
+.featured .transport:hover {
+  transform: scale(1.07);
+}
+.hero-meter,
+.scrollCue,
+.reel-label small {
+  display: none;
+}
+.reel-image {
+  width: 60px;
+  aspect-ratio: 1.28;
+  position: relative;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 4px;
+  isolation: isolate;
+}
+.reel-image img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  z-index: -1;
+  transition: transform 0.6s;
+  filter: brightness(0.89);
+}
+.reel-image span {
+  border-radius: 100%;
+  justify-content: center;
+  width: 28px;
+  aspect-ratio: 1;
+  background: #0005;
+  border: 1px solid #fffb;
+  transition:
+    color 0.3s,
+    background-color 0.3s;
+  color: white;
+}
+.reel-image svg {
+  margin-left: 2px;
+  width: 12px;
+}
+.reel-link:hover img {
+  transform: scale(1.13);
+}
+.reel-link:hover .reel-image span {
+  background: white;
+  color: black;
+}
+.reel-label > span {
+  font-size: 12px;
+  margin: 0;
+  gap: 5px;
+}
+.reel-label svg {
+  display: none;
+}
+
+@media (max-width: 374px) {
+  .heroFoot {
+    gap: 8px;
+  }
+  .reel-link,
+  .featured {
+    gap: 8px;
+  }
+  .featured small {
+    font-size: 9px;
+  }
+  .track-info a {
+    font-size: 13px;
+  }
+  .reel-image {
+    width: 45px;
+    aspect-ratio: 1;
+  }
+  .reel-label > span {
+    font-size: 11px;
+  }
+}
+@media (min-width: 500px) {
+  .reel-image {
+    width: 92px;
+    aspect-ratio: 1.58;
+  }
+  .reel-image span {
+    width: 36px;
+  }
+  .reel-image svg {
+    width: 14px;
+  }
+  .reel-label small {
+    display: block;
+  }
+  .reel-label > span {
+    font-size: 16px;
+    margin-top: 4px;
+  }
+  .reel-label svg {
+    display: block;
+  }
+  .featured .transport {
+    width: 56px;
+  }
+  .track-info a {
+    font-size: 17px;
+  }
+  .tagline {
+    font-size: 13px;
+  }
+  .eyebrow {
+    font-size: 12px;
+  }
+}
+@media (min-width: 720px) {
+  .hero-meter {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-left: 9px;
+  }
+  .hero-meter span {
+    font: 500 10px var(--mono);
+    letter-spacing: 0.04em;
+    color: #ccc;
+  }
+  .hero-meter span i {
+    color: #777;
+    margin: 0 3px;
+  }
+  .hero-meter .wave {
+    width: clamp(123px, 11.6vw, 228px);
+  }
+  .hero-meter .wave div {
+    gap: 1.2px;
+    height: 38px;
+  }
+  .hero-meter .wave i:not(.lit) {
+    background: #b0b0b0;
+  }
+  .heroFoot {
+    bottom: 4.6%;
+    padding-top: clamp(18px, 3.35vh, 48px);
+  }
+  .featured,
+  .reel-link {
+    gap: 18px;
+  }
+  .portrait {
+    height: 79%;
+  }
+  .heroCopy {
+    bottom: 22%;
+  }
+  h1 {
+    font-size: min(21vw, 17svh);
+  }
+}
+@media (min-aspect-ratio: 11/10) and (min-width: 660px) {
+  .hero {
+    min-height: 575px;
+  }
+  .portrait {
+    height: 100%;
+    mask-image: none;
+  }
+  .portrait img,
+  .portrait canvas {
+    object-position: 81% 39%;
+  }
+  .hero:after {
+    background:
+      linear-gradient(0deg, #020202fa, transparent 30%),
+      linear-gradient(90deg, #0005, transparent 60%);
+  }
+  .heroCopy {
+    top: 46.5%;
+    bottom: auto;
+    transform: translateY(-50%);
+  }
+  h1 {
+    font-size: min(15.35vw, 22.7svh);
+  }
+  .eyebrow {
+    font-size: clamp(12px, 0.94vw, 17px);
+    margin-bottom: 2.8vh;
+    letter-spacing: 0.22em;
+  }
+  .eyebrow .equalizer {
+    transform: none;
+  }
+  .tagline {
+    font-size: clamp(13px, 1.04vw, 19px);
+    letter-spacing: 0.21em;
+    gap: 18px;
+    margin-top: 3.1vh;
+  }
+  .tagline span {
+    width: 5.2vw;
+  }
+}
+@media (min-width: 1050px) {
+  .scrollCue {
+    display: flex;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    gap: 12px;
+    font: 500 11px var(--mono);
+    letter-spacing: 0.12em;
+    min-height: 44px;
+  }
+  .scrollCue svg {
+    animation: descend 2s infinite;
+  }
+  @keyframes descend {
+    50% {
+      transform: translateY(5px);
+    }
+  }
+  .reel-image {
+    width: clamp(102px, 8vw, 170px);
+    aspect-ratio: 1.78;
+  }
+  .track-info a,
+  .reel-label > span {
+    font-size: clamp(17px, 1.24vw, 22px);
+  }
+  .featured .transport {
+    width: clamp(54px, 4vw, 76px);
+  }
+  .featured small,
+  .reel-label small,
+  .hero-meter span {
+    font-size: clamp(11px, 0.79vw, 14px);
+  }
+}
+@media (min-width: 1050px) and (max-width: 1220px) {
+  .hero-meter span {
+    display: none;
+  }
+}
+@media (min-aspect-ratio: 2/1) {
+  .portrait {
+    left: auto;
+    width: min(100%, 210vh);
+    mask-image: linear-gradient(to right, transparent, black 28%);
+  }
+  h1 {
+    font-size: min(17vw, 24svh);
+  }
+}
+@media (max-height: 575px) and (orientation: landscape) {
+  .hero {
+    min-height: 420px;
+  }
+  .heroCopy {
+    top: 48%;
+    bottom: auto;
+    transform: translateY(-50%);
+  }
+  .portrait {
+    height: 100%;
+    mask-image: none;
+  }
+  h1 {
+    font-size: clamp(74px, 19svh, 102px);
+  }
+  .eyebrow,
+  .tagline {
+    font-size: 10px;
+    margin: 7px 0;
+  }
+  .heroFoot {
+    padding-top: 12px;
+    bottom: 3%;
+  }
+  .featured .transport {
+    width: 44px;
+  }
+  .reel-image {
+    width: 76px;
+  }
+}
+@supports (animation-timeline: view()) {
+  .hero {
+    view-timeline: --intro;
+  }
+  .portrait {
+    animation: pull linear both;
+    animation-timeline: --intro;
+    animation-range: exit 0% exit 100%;
+  }
+  @keyframes pull {
+    to {
+      transform: translateY(12%) scale(1.045);
+    }
+  }
+}

@@ -1,0 +1,38 @@
+# Dependencies and build output
+node_modules/
+.next/
+/out/
+/build/
+/dist/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local configuration and credentials
+.env*
+!.env.example
+.vercel/
+*.pem
+*.key
+
+# Browser tests, logs and temporary files
+test-results/
+playwright-report/
+blob-report/
+coverage/
+.eslintcache
+/tmp/
+*.log
+
+# Python media tooling
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local tooling and OS metadata
+/.github/modernize/.runtime/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp

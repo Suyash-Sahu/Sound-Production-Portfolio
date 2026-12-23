@@ -1,0 +1,204 @@
+.pad {
+  padding: clamp(98px, 8.25vw, 190px) var(--pad);
+  overflow: clip;
+}
+.paper {
+  background: var(--paper);
+  color: var(--ink);
+  color-scheme: light;
+}
+.paper .pill {
+  border-color: #0006;
+  font-size: 11px;
+  padding: 0 15px;
+}
+.paper .pill:hover {
+  background: black;
+  color: white;
+}
+.chapter {
+  gap: 12px;
+  margin-bottom: clamp(36px, 5.2vw, 94px);
+}
+.chapter span {
+  margin-left: auto;
+  text-align: right;
+}
+.chapter i {
+  width: 13px;
+  height: 12px;
+  background: linear-gradient(
+    90deg,
+    var(--red) 36%,
+    transparent 36% 60%,
+    var(--red) 60%
+  );
+  transform: skew(-17deg);
+}
+.split {
+  display: grid;
+  align-items: center;
+  gap: 48px;
+}
+@media (min-width: 851px) {
+  .split {
+    grid-template-columns: 1fr 1fr;
+    gap: 7vw;
+  }
+}
+.lens {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+.lens img,
+.lens canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 40%;
+  transition: transform 0.65s;
+  transform: translateX(var(--depth, 0px)) scale(1.015);
+}
+.lens canvas {
+  opacity: 0;
+}
+.transport {
+  width: 54px;
+  aspect-ratio: 1;
+  padding: 0;
+  background: var(--red);
+  border: none;
+  color: white;
+  flex: none;
+}
+.transport svg.lucide-play {
+  margin-left: 3px;
+}
+.wave {
+  position: relative;
+}
+.wave div {
+  height: 76px;
+  gap: 2px;
+}
+.wave i {
+  background: #888;
+  flex: 1;
+  max-height: 100%;
+}
+.wave i.lit {
+  background: var(--red);
+}
+.wave input {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  cursor: pointer;
+  height: 100%;
+  min-height: 44px;
+}
+.wave:focus-within {
+  outline: 1px solid var(--red);
+}
+.equalizer {
+  gap: 3px;
+}
+.equalizer i {
+  background: var(--red);
+  width: 2px;
+  animation: pulse 0.85s infinite alternate;
+}
+.mini {
+  position: fixed;
+  top: 12px;
+  left: calc(var(--pad) + 65px);
+  z-index: 6;
+  gap: 6px;
+  animation: rise 0.25s;
+}
+.mini .transport {
+  width: 44px;
+  min-height: 44px;
+  background: transparent;
+  border: 1px solid #ffffff50;
+}
+.mini .transport:hover {
+  color: var(--red);
+  border-color: var(--red);
+}
+.mini .transport svg {
+  width: 15px;
+}
+.mini a {
+  font-size: 11px;
+  letter-spacing: 0.045em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: none;
+  max-width: 96px;
+}
+.mini .equalizer {
+  display: none;
+  transform: scale(0.72);
+}
+.mini[data-playing="false"] .equalizer i {
+  animation: none;
+  transform: scaleY(0.27);
+}
+.mini-next {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+@media (min-width: 395px) {
+  .mini .equalizer {
+    display: flex;
+  }
+}
+@media (min-width: 550px) and (max-width: 1023px), (min-width: 1330px) {
+  .mini {
+    gap: 12px;
+  }
+  .mini a {
+    display: block;
+    padding: 10px 0;
+  }
+}
+@media (min-width: 851px) {
+  .mini {
+    left: calc(var(--pad) + clamp(64px, 5.25vw, 96px) + 2.3vw);
+  }
+}
+@media (min-width: 1540px), (min-width: 620px) and (max-width: 1023px) {
+  .mini-next {
+    display: grid;
+  }
+}
+@supports (animation-timeline: view()) {
+  #artist,
+  #shows {
+    animation: openPaper linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 50%;
+  }
+  @keyframes openPaper {
+    from {
+      clip-path: polygon(0 4vw, 100% 0, 100% 100%, 0 100%);
+    }
+    to {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait canvas,
+  .lens canvas {
+    display: none;
+  }
+}

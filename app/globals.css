@@ -1,0 +1,434 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f2f0eb;
+  --ink: #080808;
+  --red: #ff3824;
+  --silver: #b8bcc2;
+  --pad: 5.5vw;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --display: "Anton", Impact, sans-serif;
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: 0;
+}
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font:
+    500 16px/1.5 "Inter Variable",
+    Arial,
+    sans-serif;
+}
+::selection {
+  background: #c2281b;
+  color: white;
+}
+:focus-visible {
+  outline: 3px solid #ff654c;
+  outline-offset: 4px;
+}
+button,
+a,
+summary {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+a,
+button {
+  transition:
+    color 0.24s,
+    background-color 0.24s,
+    border-color 0.24s;
+}
+button:hover,
+a:hover,
+.red,
+nav a[aria-current] {
+  color: var(--red);
+}
+h1,
+h2,
+.menu button:not(.motion) {
+  font: 400 1em/0.99 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -0.032em;
+}
+h2 {
+  font-size: min(16vw, 175px);
+  margin-bottom: 28px;
+}
+h3 {
+  font-size: clamp(28px, 3vw, 62px);
+  letter-spacing: -0.055em;
+  line-height: 1.15;
+}
+.animated-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+small,
+.pill,
+header,
+.chapter,
+footer,
+.mini,
+.intro,
+.motion {
+  font: 500 12px/1.45 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+small {
+  display: block;
+  font-size: 11px;
+}
+.pill,
+header,
+.actions,
+.hamb,
+.mini,
+.transport,
+.intro,
+.equalizer,
+.wave div,
+.chapter,
+.close {
+  display: flex;
+  align-items: center;
+}
+.pill,
+.transport,
+.close {
+  justify-content: center;
+  border-radius: 100px;
+  border: 1px solid #ffffff85;
+  min-height: 44px;
+  padding: 0 22px;
+  gap: 12px;
+}
+.pill:hover,
+.transport:hover,
+.close:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+header {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 74px;
+  z-index: 5;
+  justify-content: space-between;
+  padding: 0 var(--pad);
+  transition:
+    background-color 0.35s,
+    height 0.35s;
+  background: linear-gradient(#0009, transparent);
+}
+header.solid {
+  background-color: #080808f5;
+  height: 68px;
+  border-bottom: 1px solid #ffffff18;
+}
+header > a {
+  display: flex;
+  align-items: center;
+  height: 48px;
+}
+header > a svg {
+  width: 54px;
+}
+header nav {
+  display: none;
+}
+header .pill {
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    680 11px "Inter Variable",
+    sans-serif;
+  padding: 0 17px;
+  gap: 9px;
+  letter-spacing: 0.06em;
+  border: 0;
+}
+header .pill:hover {
+  background: var(--red);
+  color: white;
+}
+header .pill svg {
+  transition: transform 0.25s;
+}
+header .pill:hover svg {
+  transform: translate(2px, -2px);
+}
+.actions {
+  gap: 14px;
+}
+.hamb {
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+  flex-direction: column;
+  gap: 7px;
+  margin-right: -7px;
+}
+.hamb i {
+  width: 30px;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.24s;
+}
+.hamb:hover i:first-child {
+  transform: translateX(-3px);
+}
+.hamb:hover i:last-child {
+  transform: translateX(3px);
+}
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  z-index: 6;
+  width: 100%;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: var(--red);
+}
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  background: #080808;
+  transition: clip-path 0.55s;
+  clip-path: inset(0);
+  animation: release 0s 4s forwards;
+}
+.intro button {
+  padding: 12px 24px;
+}
+.intro.gone {
+  clip-path: inset(0 0 100%);
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    clip-path 0.55s,
+    visibility 0s 0.55s;
+}
+.notice,
+.skip {
+  background: white;
+  color: black;
+  padding: 18px;
+  position: fixed;
+  z-index: 7;
+  top: 0;
+}
+.skip:not(:focus) {
+  transform: translateY(-120%);
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog[open] {
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100dvh;
+  background: #090909fa;
+  color: white;
+  animation: rise 0.4s;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.close {
+  position: fixed;
+  top: 20px;
+  right: var(--pad);
+  padding: 12px;
+  z-index: 2;
+  background: #111;
+}
+.menu {
+  display: grid;
+  align-content: center;
+  padding: 72px var(--pad) 28px;
+  min-height: 100%;
+  background:
+    linear-gradient(90deg, #080808 6%, #080808bd 80%),
+    url(/photo7.webp) center/cover;
+}
+.menu button {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: fit-content;
+}
+.menu button:not(.motion) {
+  font-size: clamp(38px, 8.5svh, 140px);
+  line-height: 1.12;
+}
+.menu button[aria-current] small {
+  color: var(--red);
+}
+.motion {
+  margin-top: 24px;
+  min-height: 44px;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pulse {
+  to {
+    transform: scaleY(0.24);
+  }
+}
+@keyframes release {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (min-width: 851px) {
+  :root {
+    --pad: 4.7vw;
+  }
+  header {
+    height: clamp(82px, 11.4vh, 138px);
+  }
+  header > a svg {
+    width: clamp(64px, 5.25vw, 96px);
+  }
+  .actions {
+    gap: 2.2vw;
+  }
+  header .pill {
+    padding: 0 22px;
+    font-size: 12px;
+    gap: 16px;
+    height: 46px;
+  }
+  h2 {
+    font-size: min(9.6vw, 175px);
+  }
+}
+@media (min-width: 1024px) {
+  header nav {
+    position: absolute;
+    left: 47%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: clamp(21px, 2.65vw, 64px);
+  }
+  header nav a {
+    position: relative;
+    padding: 14px 0;
+    font:
+      600 clamp(11px, 0.82vw, 14px) "Inter Variable",
+      sans-serif;
+    letter-spacing: 0.08em;
+  }
+  header nav a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 7px;
+    background: var(--red);
+    height: 2px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  header nav a:hover::after,
+  header nav a[aria-current]::after {
+    transform: scaleX(1);
+  }
+  header nav a:hover,
+  nav a[aria-current] {
+    color: white;
+  }
+  .menu {
+    background:
+      linear-gradient(90deg, #080808 30%, #08080866 75%),
+      url(/photo7.webp) right center/70% auto no-repeat,
+      #080808;
+  }
+}
+@media (scripting: none) {
+  .intro,
+  .hamb,
+  .mini,
+  .transport,
+  .wave,
+  form {
+    display: none;
+  }
+  header nav {
+    display: flex;
+    gap: 14px;
+  }
+  header nav a:not(:nth-child(2)):not(:nth-child(3)) {
+    display: none;
+  }
+}
+html:has(.still) {
+  scroll-behavior: auto;
+}
+.still *,
+.still *:before,
+.still *:after {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+.motion-note {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu button.motion {
+    display: none;
+  }
+  .motion-note {
+    display: block;
+    margin-top: 24px;
+  }
+}
+@media (max-width: 340px) {
+  header .pill {
+    padding: 0 12px;
+    gap: 5px;
+    font-size: 10px;
+  }
+  .actions {
+    gap: 9px;
+  }
+  .menu button:not(.motion) {
+    font-size: min(13vw, 8svh);
+  }
+}
